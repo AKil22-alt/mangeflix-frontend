@@ -1,0 +1,233 @@
+/* Padrão visual da MangeFlix: cores, fontes e componentes reutilizáveis */
+:root {
+  --cor-primaria: #e50914;
+  --cor-primaria-escura: #b20710;
+  --cor-sucesso: #2ecc71;
+  --cor-fundo: #0d0d0f;
+  --cor-fundo-card: #18181c;
+  --cor-borda: #2c2c33;
+  --cor-texto: #f5f5f7;
+  --cor-texto-suave: #a7a7b3;
+  --cor-link: #ff6b72;
+  --raio: 8px;
+  --raio-grande: 14px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--cor-link);
+  text-decoration: none;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+.texto-suave {
+  color: var(--cor-texto-suave);
+  margin: 0;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--cor-primaria);
+  text-transform: uppercase;
+}
+.logo--grande {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--raio);
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.botao--primario {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+.botao--primario:hover:not(:disabled) {
+  background: var(--cor-primaria-escura);
+}
+.botao--secundario {
+  background: transparent;
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+.botao--secundario:hover:not(:disabled) {
+  border-color: var(--cor-primaria);
+  color: var(--cor-link);
+}
+.botao--bloco {
+  width: 100%;
+}
+
+/* Formulários */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+.campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+input,
+select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+  background: #222228;
+  color: var(--cor-texto);
+  font-size: 1rem;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+}
+.campo--invalido {
+  border-color: var(--cor-primaria);
+}
+.campo__erro {
+  color: #ff8a90;
+}
+
+/* Telas de login e cadastro */
+.tela-auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at top, rgba(229, 9, 20, 0.25), transparent 60%),
+    var(--cor-fundo);
+}
+.cartao-auth {
+  width: 100%;
+  max-width: 420px;
+  background: var(--cor-fundo-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+.cartao-auth h2 {
+  margin-bottom: 1.25rem;
+}
+.cartao-auth__rodape {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  margin: 1.25rem 0 0;
+}
+
+/* Páginas internas */
+.pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+.pagina__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.filtros {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.filtros input {
+  min-width: 220px;
+}
+.filtros select {
+  width: auto;
+}
+.mensagem-flutuante {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  width: min(92vw, 480px);
+  z-index: 20;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.mensagem-flutuante .alerta {
+  margin: 0;
+}
+
+.grade-filmes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.etiqueta {
+  background: rgba(229, 9, 20, 0.15);
+  color: var(--cor-link);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.estado-vazio {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--cor-texto-suave);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-grande);
+}
+.estado-vazio p {
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 720px) {
+  .grade-filmes {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.9rem;
+  }
+  .filtros,
+  .filtros input,
+  .filtros select {
+    width: 100%;
+    min-width: 0;
+  }
+  .cartao-auth {
+    padding: 1.5rem;
+  }
+}
